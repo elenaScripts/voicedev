@@ -1,0 +1,7 @@
+# Security and privacy
+
+The API key is server-only and ignored by Git. The agent should require authentication. The route checks NODE_ENV, loopback host and exact HTTP origin and applies a process-local 10-per-minute cap. The server is bound to 127.0.0.1. These measures are only a local demo boundary: origin and Host are not identity, other local processes can call the endpoint, the rate limit resets on restart and is not shared across instances.
+
+The route fails closed in production. Before enabling production, design and implement real authenticated user sessions, authorization, CSRF/origin protection appropriate to the auth mechanism, distributed rate limiting and quotas, abuse monitoring without sensitive content, secure secret management, appropriate origin allowlisting and a security review. Do not deploy the dev endpoint with these checks removed. Never trust a browser client tool for permissions or sensitive operations.
+
+The app keeps transcript and gap records in browser memory and does not intentionally store audio; closing or refreshing clears the local state. Data sent to ElevenLabs is subject to its own account configuration and retention policies. Avoid personal information in test conversations. Code and link tool inputs are validated and rendered as text; links are HTTPS and restricted to the official documentation path. Tool outputs are not proof of factual accuracy.

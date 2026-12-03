@@ -1,0 +1,13 @@
+node_modules
+.next
+.next-test
+.env*
+!.env.example
+playwright-report
+test-results
+.DS_Store
+
+# Original reference images are kept locally, not published.
+public/images/architecture-reference.png
+public/images/water-reference.png
+public/images/water-surface.png
