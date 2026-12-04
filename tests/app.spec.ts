@@ -117,6 +117,8 @@ test('mocked SDK connects, displays client tools, mutes and ends', async ({page}
   await page.getByRole('button',{name:'Start voice conversation'}).click();
   await expect(page.getByText('Listening',{exact:true})).toBeVisible();
   await expect(page.getByText('How can I help?')).toBeVisible();
+  await expect(page.getByText('How do I get started?')).toBeVisible();
+  await expect(page.getByText('Start with authentication.')).toBeVisible();
   await expect(page.getByText('print("hello")')).toBeVisible();
   await expect(page.getByRole('link',{name:/Agent quickstart/})).toHaveAttribute('href','https://elevenlabs.io/docs/eleven-agents/quickstart');
   await expect(page.getByText('Unknown question?')).toBeVisible();
