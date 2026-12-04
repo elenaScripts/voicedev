@@ -1,5 +1,7 @@
 # Two-minute demo script
 
+A local 1:42 recording used captions, prerecorded synthetic questions and real ElevenLabs agent audio. It does not demonstrate a human speaker or a real permission prompt. The recording is not included in this repository. See [evaluation results](evaluation-results.md) for observed limitations.
+
 **0:00–0:20** “Getting started with an API often means switching between docs, examples, and error messages. VoiceDev is a voice-first developer onboarding assistant that keeps those pieces together.”
 
 **0:20–0:40** “I’ll start a conversation. The browser asks for microphone permission, and our server requests a temporary WebRTC token for a private ElevenLabs agent. The API key stays on the server.”

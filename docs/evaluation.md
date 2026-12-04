@@ -1,6 +1,8 @@
 # Evaluation
 
-The local Playwright suite uses browser/device and token-request mocks where applicable. It does not establish a real ElevenLabs session or assess speech recognition or answer accuracy. A real integration test requires a configured private agent, working credentials, microphone, permission and service quota; do it manually with consent. Confirm connection, speaking/listening, transcript, mute, disconnect and each client tool. Verify no secrets are requested or spoken.
+The local Playwright suite uses browser/device and token-request mocks where applicable. It does not establish a real ElevenLabs session or assess speech recognition or answer accuracy. A real integration test requires a configured private agent, working credentials, microphone, permission and service quota. Confirm connection, speaking/listening, transcript, mute, disconnect and each client tool. Verify no secrets are requested or spoken.
+
+Real-agent runs on 3–4 December 2026 found outdated SDK examples and a transcript issue. The transcript was fixed and selected agent answers were retested after instruction updates. A later full rerun was interrupted after five answers and the service reported that the agent was unavailable. See [evaluation results](evaluation-results.md) for observations, limitations and follow-up.
 
 Score each response for correctness against current official docs, groundedness, helpfulness, and appropriate uncertainty. Check that useful code and relevant official links appear, and report a gap instead of inventing details. Suggested evaluation set:
 
