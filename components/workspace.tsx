@@ -25,7 +25,7 @@ function App() {
     onConnect: () => { setStarting(false); setError(''); },
     onDisconnect: () => setStarting(false),
     onError: () => { setStarting(false); setError('The conversation could not connect or was interrupted. Check your agent setup and microphone, then try again.'); },
-    onMessage: ({role,message,event_id}) => { if (message && (role === 'user' || role === 'agent')) setMessages(items => [...items.filter(item => item.id !== event_id), {role,message,id:event_id}]); },
+    onMessage: ({role,message,event_id}) => { if (message && (role === 'user' || role === 'agent')) setMessages(items => [...items.filter(item => event_id == null || item.id !== event_id || item.role !== role), {role,message,id:event_id}]); },
     clientTools: {
       display_code_example: (input: Record<string, unknown>) => { const result=codeSchema.safeParse(input); if (!result.success) return 'Invalid code example.'; setExample(result.data); return 'Code example displayed.'; },
       show_documentation_link: (input: Record<string, unknown>) => { const result=linkSchema.safeParse(input); if (!result.success) return 'Invalid documentation link.'; setLinks(items => [result.data, ...items.filter(item => item.url !== result.data.url)].slice(0, 8)); return 'Documentation link displayed.'; },
