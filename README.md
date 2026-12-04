@@ -14,7 +14,8 @@ This is a local portfolio demo exploring developer onboarding with voice AI. It 
 - **Keep building.** View and copy code examples or open relevant ElevenLabs documentation when the agent provides them.
 - **Find gaps.** Unanswered questions can appear in a report for the current browser session. This is a local feedback aid, not production analytics.
 
-<!-- The screenshot shows the local, disconnected state; it is not a recorded conversation. -->
+A 1:42 demonstration was recorded locally using synthetic questions and real agent audio. The recording is not included in this repository.
+
 ![VoiceDev interface with a conversation panel, transcript, code examples and documentation links](docs/images/voicedev-preview.png)
 
 ## Get started
@@ -97,12 +98,14 @@ npx playwright install chromium  # once, if Chromium is not installed
 npm test
 ```
 
-The browser suite uses a **mocked ElevenLabs SDK** for the connection and tool-flow checks. It does not prove that a real agent, microphone, speech recognition or answer is working. The [evaluation guide](docs/evaluation.md) includes a separate manual live-test procedure and developer questions to assess against current documentation.
+The browser suite uses a **mocked ElevenLabs SDK** for the connection and tool-flow checks. It does not prove that a real agent, microphone, speech recognition or answer is working.
+
+On 3–4 December 2026, a private ElevenLabs agent was tested with 12 typed questions and a separate WebRTC session using synthetic spoken questions. The live session recognized the questions, produced spoken answers, displayed both sides of the transcript, and allowed mute, unmute and disconnect. The first run exposed a transcript defect and outdated SDK examples; the transcript was fixed, the agent instructions were updated, and targeted questions were retested. A later full rerun stopped after five answers, and new WebSocket sessions reported that the agent was unavailable. The cause is not yet known. See the [actual results and limitations](docs/evaluation-results.md) and [evaluation guide](docs/evaluation.md).
 
 <details>
 <summary><strong>What still needs a live check?</strong></summary>
 
-With your own private agent and permission to use account credits, test a real voice conversation, microphone mute, disconnect, transcript, code and documentation tools, and knowledge-gap reporting. Review the answers against the official documentation. A successful build, token request or mocked test is not a substitute for this check.
+With your own private agent and permission to use account credits, repeat a real voice conversation with a human speaker and a real microphone permission prompt. Check the transcript, microphone controls, code and documentation tools, and knowledge-gap reporting. Review answers against the official documentation. A successful build, token request or mocked test is not a substitute for these checks.
 
 </details>
 
@@ -122,7 +125,7 @@ With your own private agent and permission to use account credits, test a real v
 | [Agent configuration](docs/agent-configuration.md) | Prompt, knowledge sources, security and tool schemas |
 | [Troubleshooting](docs/troubleshooting.md) | Common setup and connection problems |
 | [Security](docs/security.md) | Local limitations and production requirements |
-| [Evaluation](docs/evaluation.md) | Manual checks and a developer question set |
+| [Evaluation](docs/evaluation.md) and [results](docs/evaluation-results.md) | Test method, observed agent behavior and outstanding issues |
 | [Demo script](docs/demo-script.md) | A two-minute English portfolio walkthrough |
 
 ## License

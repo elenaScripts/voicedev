@@ -11,3 +11,6 @@ test-results
 public/images/architecture-reference.png
 public/images/water-reference.png
 public/images/water-surface.png
+
+# Keep generated demo recordings local unless explicitly licensed for publication.
+docs/demo/*.mp4
